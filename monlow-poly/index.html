@@ -82,7 +82,7 @@ footer{color:var(--mute);font-size:14px}
 <header>
 <div>
 <h1>Monlow-poly: 20 of 30 tasks shipped</h1>
-<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 4 merged on 21 Dec (PR #30). Next up: buying on the tile, the arrow to the target tile, then the tutorial.</p>
+<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 4 merged on 21 Dec (PR #30). Wave 5 in progress: buying on the tile and the arrow to the target tile.</p>
 </div>
 <div class="figs">
 <div class="fig"><b>575</b><span>EditMode tests passing</span></div>
@@ -98,7 +98,7 @@ footer{color:var(--mute);font-size:14px}
 <div class="legend" id="legend">
 <button data-f="all" aria-pressed="true">All</button>
 <button data-f="done"><i style="background:var(--done)"></i>Done</button>
-<button data-f="rev"><i style="background:var(--rev)"></i>In review</button>
+<button data-f="rev"><i style="background:var(--rev)"></i>In progress or review</button>
 <button data-f="todo"><i style="background:var(--todo)"></i>To do</button>
 <button data-f="later"><i style="background:var(--todo);border-style:dashed"></i>Later</button>
 </div>
@@ -130,7 +130,7 @@ footer{color:var(--mute);font-size:14px}
 </section>
 
 <section class="band" style="padding-top:0">
-<div class="wrap"><footer>Snapshot of the project's STATUS and DECISIONS docs, updated 23 Dec 2026. Entries 48 to 53 are plan decisions not yet in DECISIONS.md.</footer></div>
+<div class="wrap"><footer>Snapshot of the project's STATUS and DECISIONS docs, updated 23 Dec 2026 (wave 5 started). Entries 48 to 53 are plan decisions not yet in DECISIONS.md.</footer></div>
 </section>
 
 <script>
@@ -157,8 +157,8 @@ const T=[
 ['T15','Static fonts','Art / UI','done',2,'PR #27','Kabel atlases made static: no more font asset churn in git.'],
 ['T16a','Trading rules and bots','Trading','done',3,'PR #28','Official trade rules, bots accept or refuse by valuation; only humans propose.'],
 ['T16b','Trade screen','Trading','done',4,'PR #30','Wrist Trade button: pick a card, add cash or properties, live verdict, Propose.'],
-['T17','Buy on the tile','UI','todo','','Next','A sign or panel on the property tile itself replaces the Buy popup: you must stand on the tile to buy.'],
-['T18','Arrow to the target tile','Gameplay','todo','','Next','An animated arrow or path on the ground from you to the tile you must walk to.'],
+['T17','Buy on the tile','UI','rev','','Wave 5, in progress','A low-poly wooden sign on the property tile replaces the Buy popup. Everyone sees it; only the player whose turn it is can use it, once on the tile.'],
+['T18','Arrow to the target tile','Gameplay','rev','','Wave 5, in progress','A rotating holographic arrow floating over the tile you must walk to.'],
 ['T19','Board walls, quiz $100','Scenes','done',4,'PR #30','Invisible walls around the board, dice kept on it. Quiz pays $100 a question; auto end waits for the result.'],
 ['T20','Tutorial','UI','todo','','After T17','A guided, skippable first game: roll, walk, buy, build, jail, trade. Design first.'],
 ['T21','Cheat panel','UI + Core','done',4,'PR #30','Enable Cheats checkbox: give properties, set houses, money, move, jail, force the next roll.'],
@@ -179,7 +179,7 @@ for(let r=9;r>=1;r--)ring.push([r,1]);
 for(let c=2;c<=10;c++)ring.push([1,c]);
 for(let r=2;r<=9;r++)ring.push([r,10]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const label={done:'Done',rev:'In review',todo:'To do',later:'Later'};
+const label={done:'Done',rev:'In progress or review',todo:'To do',later:'Later'};
 const board=document.getElementById('board'),detail=document.getElementById('detail');
 board.insertAdjacentHTML('beforeend',T.map((t,i)=>{
  const [r,c]=ring[i],corner=[0,9,18,27].includes(i);
@@ -212,8 +212,8 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
-['T17','Buy on the tile','A sign on the property replaces the Buy popup. Pairs with T18.'],
-['T18','Arrow to the target tile','Ground arrow from the player to the tile to walk to.'],
+['T17','Buy sign on the tile (agent working)','Wooden sign, visible to all, usable by the current player on the tile.'],
+['T18','Holographic arrow (agent working)','Rotating arrow over the target tile; then your playtest of wave 5.'],
 ['Globe','globe_icons on hold','Review sent to the author; integrate when their update lands.'],
 ['Headset','Quest check of wave 4','Ray reach, text size and Y binding on the trade, cheat and end panels.'],
 ['Pawn','Download the businessman pawn','Original format (likely FBX) into Assets/Art/Models/Pawns. Integrated as is in T24, with idle and walk and a credit.'],
