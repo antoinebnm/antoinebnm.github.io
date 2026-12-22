@@ -30,7 +30,7 @@ header{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content
 .fig.acc b{color:var(--rev)}
 /* board */
 .game{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-.board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));aspect-ratio:1;background:var(--felt);border:3px solid var(--ink);border-radius:6px;padding:4px;gap:3px;max-width:820px;width:100%;margin:0 auto}
+.board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr));aspect-ratio:1;background:var(--felt);border:3px solid var(--ink);border-radius:6px;padding:4px;gap:3px;max-width:820px;width:100%;margin:0 auto}
 .tile{all:unset;box-sizing:border-box;cursor:pointer;border-radius:3px;border:1.5px solid var(--ink);background:var(--todo);display:flex;flex-direction:column;justify-content:space-between;padding:4px;overflow:hidden;font-size:clamp(10px,1.3vw,13px);line-height:1.15}
 .tile .id{font-weight:700;font-size:clamp(11px,1.6vw,16px)}
 .tile .nm{display:none}
@@ -44,7 +44,7 @@ header{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content
 .tile:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .tile.dim{opacity:.25}
 @media(min-width:700px){.tile .nm{display:block;font-size:clamp(9px,1.05vw,12px);overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}}
-.centre{grid-area:2/2/9/9;display:flex;flex-direction:column;gap:10px;padding:clamp(8px,2vw,22px);overflow:auto;background:var(--card);border:1.5px solid var(--ink);border-radius:4px}
+.centre{grid-area:2/2/10/10;display:flex;flex-direction:column;gap:10px;padding:clamp(8px,2vw,22px);overflow:auto;background:var(--card);border:1.5px solid var(--ink);border-radius:4px}
 .centre .tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--felt);margin-right:6px}
 .centre .tag.done{background:var(--done);color:#fff}.centre .tag.rev{background:var(--rev);color:#fff}
 .centre h3{font-size:clamp(18px,2.4vw,26px)}
@@ -81,14 +81,14 @@ footer{color:var(--mute);font-size:14px}
 <div class="wrap">
 <header>
 <div>
-<h1>Monlow-poly: 20 of 28 tasks shipped</h1>
+<h1>Monlow-poly: 20 of 30 tasks shipped</h1>
 <p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 4 merged on 21 Dec (PR #30). Next up: buying on the tile, the arrow to the target tile, then the tutorial.</p>
 </div>
 <div class="figs">
 <div class="fig"><b>575</b><span>EditMode tests passing</span></div>
 <div class="fig"><b>7</b><span>PRs merged since 15 Dec</span></div>
 <div class="fig"><b>47</b><span>decisions logged</span></div>
-<div class="fig acc"><b>8</b><span>tasks left</span></div>
+<div class="fig acc"><b>10</b><span>tasks left</span></div>
 </div>
 </header>
 <div class="game">
@@ -118,7 +118,7 @@ footer{color:var(--mute);font-size:14px}
 <div>
 <h2>Next steps</h2>
 <ul class="list next" id="next"></ul>
-<h2 style="margin-top:32px">Open questions</h2>
+<h2 style="margin-top:32px">Waiting on</h2>
 <ul class="list" id="qs"></ul>
 </div>
 <div>
@@ -130,7 +130,7 @@ footer{color:var(--mute);font-size:14px}
 </section>
 
 <section class="band" style="padding-top:0">
-<div class="wrap"><footer>Snapshot of the project's STATUS and DECISIONS docs, updated 21 Dec 2026. Entries 48 and 49 are plan decisions not yet in DECISIONS.md.</footer></div>
+<div class="wrap"><footer>Snapshot of the project's STATUS and DECISIONS docs, updated 23 Dec 2026. Entries 48 to 53 are plan decisions not yet in DECISIONS.md.</footer></div>
 </section>
 
 <script>
@@ -166,21 +166,23 @@ const T=[
 ['T23','Minimap','UI','later','','Later','Top-down camera of the board on a world-space panel: pawns, owners, target tile.'],
 ['T24','Visual pass: tiles and environment','Art / UI','todo','','Wave 6','Models stay as they are (Earth, businessman pawn, buildings). Low-poly but not flat shading: richer tiles (bevels, trim, colour variation, lit materials) and an environment around the board (sky, ground, props, baked light and AO). Pawn integrated and credited.'],
 ['T25','Quest performance budget','Gameplay','todo','','Wave 6','Measure on Quest (72 Hz, 100 to 200 draw calls, under about 1M triangles), then atlas, instancing, LODs, baked lighting, ASTC.'],
-['T26','Chance and tax tiles','Core','todo','','Wave 6, design','Two Chance tiles (rows 1 and 3), income tax of 10% of cash (row 2), fixed luxury tax (row 4). Chance deck includes repairs cards charged per building. Simulation: games that never end 16/120 \u2192 11/120. Open: Q22.'],
+['T26','Chance and tax tiles','Core','todo','','Wave 6','28 tiles: a new tile at position 5 of each row. Chance on rows 1 and 3 (the classic deck, adapted), income tax on row 2 (10% of cash rounded to $10, none below $200), luxury tax $100 on row 4. Chance move cards go to a random city or airport. Needs T28 first.'],
+['T27','Rules menu','Gameplay + Menu','todo','','Wave 6','A Rules screen before the game: Classic preset by default, plus options such as bots trading with each other, auctions, starting money, quiz settings, jail fine and tax threshold. Remembered between games.'],
+['T28','Money values review','Core','todo','','Wave 6','Keep every amount a multiple of $10: today rents of 4 to 35, airport rent 25, mortgages of 175, +10% lifts (33, 55, 77), 50% building sales (25, 75). Rebalance and rerun the simulations.'],
 ['Quiz','Quiz and fun facts','Content','done','','PR #29','Quiz on Start and the Quiz corner, $100 a right answer; fun fact cards for humans.'],
 ['Globe','Globe city pins','Content','rev','','Branch globe_icons','Pins coloured by owner, purchase laser, city info panel. Reviewed 21 Dec and sent back to its author; waiting for their update.']
 ];
 // 8x8 ring, clockwise from bottom-right corner (like a real board)
 const ring=[];
-for(let c=9;c>=1;c--)ring.push([9,c]);
-for(let r=8;r>=1;r--)ring.push([r,1]);
-for(let c=2;c<=9;c++)ring.push([1,c]);
-for(let r=2;r<=8;r++)ring.push([r,9]);
+for(let c=10;c>=1;c--)ring.push([10,c]);
+for(let r=9;r>=1;r--)ring.push([r,1]);
+for(let c=2;c<=10;c++)ring.push([1,c]);
+for(let r=2;r<=9;r++)ring.push([r,10]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const label={done:'Done',rev:'In review',todo:'To do',later:'Later'};
 const board=document.getElementById('board'),detail=document.getElementById('detail');
 board.insertAdjacentHTML('beforeend',T.map((t,i)=>{
- const [r,c]=ring[i],corner=[0,8,16,24].includes(i);
+ const [r,c]=ring[i],corner=[0,9,18,27].includes(i);
  return `<button class="tile ${t[3]}${corner?' corner':''}" style="grid-area:${r}/${c};--g:${areaCol[t[2]]||G.ink}" data-i="${i}" aria-pressed="false" aria-label="${esc(t[0]+': '+t[1]+', '+label[t[3]])}"><span class="strip"></span><span class="id">${esc(t[0])}</span><span class="nm">${esc(t[1])}</span></button>`;
 }).join(''));
 const tiles=[...board.querySelectorAll('.tile')];
@@ -216,17 +218,16 @@ const N=[
 ['Headset','Quest check of wave 4','Ray reach, text size and Y binding on the trade, cheat and end panels.'],
 ['Pawn','Download the businessman pawn','Original format (likely FBX) into Assets/Art/Models/Pawns. Integrated as is in T24, with idle and walk and a credit.'],
 ['T20','Tutorial','Design first, once T17 is in.'],
-['Wave 6','T24 visual pass, T25 Quest budget, T26 chance and tax tiles','After T17 and T18; T26 once Q22 is answered.'],
+['Wave 6','T28 money review, then T26 chance and tax tiles; T27 rules menu; T24 visual pass, then T25 Quest budget','After T17 and T18.'],
 ['Later','T22 tabletop mode, T23 minimap, animations, auctions, sounds and haptics','']
 ];
 document.getElementById('next').innerHTML=N.map(n=>`<li><b>${esc(n[0])}</b>${esc(n[1])}${n[2]?`<span>${esc(n[2])}</span>`:''}</li>`).join('');
 const Q=[
-['Q18','Taxes fix most stalemates with fully built monopolies, not those with no monopoly at all (6 of 40 at 4 players). For those: bots trade with each other, or auctions when a player passes (classic)?'],
-['Q22','Chance and tax tiles: grow the board to 28 tiles or replace 4? Luxury tax $100? Other chance cards besides money and per-building repairs (moves, jail, get out of jail free)?']
+['Globe','globe_icons: waiting for the author\u2019s update after the 21 Dec review.']
 ];
 document.getElementById('qs').innerHTML=Q.map(q=>`<li><b>${esc(q[0])}</b>${esc(q[1])}</li>`).join('');
 
-const D=[[1,'Rules in a pure C# Core','Nov'],[2,'Commands in, events out','Nov'],[3,'The UI assembly never references Gameplay','Nov'],[4,'Physical dice are authoritative','Nov'],[5,'Small board: 24 tiles, 1 die','Nov'],[6,'Monopoly rules subset','Dec'],[7,'VR comfort first','Dec'],[8,'One scene for desktop and VR','Dec'],[9,'One local human, hot-seat otherwise','Dec'],[10,'Menu choices carried by a static GameSetup','Dec'],[11,'Pause = timeScale 0, presentation on unscaled time','Dec'],[12,'Prefabs edited by hand','Dec'],[13,'Trunk-based on main','15 Dec'],[14,'Local multi-agent workflow','15 Dec'],[15,'MainScene is the game scene; dev copies for scene work','15 Dec'],[16,'Last player standing is the only win condition','15 Dec'],[17,'Optional jail fine','15 Dec'],[18,'UI layout: info on top, actions on the wrist, properties as a deck','15 Dec'],[19,'Buildings use the city models','15 Dec'],[20,'Auto end turn, on by default','15 Dec'],[21,'Debt phase before bankruptcy','15 Dec'],[22,'Difficulty mapping loaded from Resources','15 Dec'],[23,'Building models are the raw FBX, fitted by the view','15 Dec'],[24,'Dev toggles as Inspector checkboxes','16 Dec'],[25,'Static font atlases','16 Dec'],[26,'VR hand throw: the die waits in reach, physics decide','16 Dec'],[27,'Mortgage and selling buildings','16 Dec'],[28,'Temporary sell / mortgage buttons and debt row','16 Dec'],[29,'Jail fine: details of the choice','16 Dec'],[30,'Head-locked panels copy the camera pose','16 Dec'],[31,'No asset actions while in jail (house rule)','16 Dec'],[32,'Menu floor: invisible walls and no gravity','16 Dec'],[33,'City names below the colour strip, one colour','16 Dec'],[34,'The wrist HUD keeps only the action buttons','16 Dec'],[35,'Bot money policy: build, unmortgage, liquidate','16 Dec'],[36,'Trading: house rules and bot valuation','16 Dec'],[37,'The properties deck replaces the side cards','16 Dec'],[38,'Quiz: series in the turn flow, a panel for humans','16 Dec'],[39,'Bots answer quizzes with a per-profile accuracy','16 Dec'],[40,'Fun facts: a small non-blocking card','16 Dec'],[41,'Play area walls on the Board prefab, sized at runtime','20 Dec'],[42,'Debt UX: banner, deck and two wrist buttons','20 Dec'],[43,'Cheat panel: validated cheats through Core','20 Dec'],[44,'Trade screen opened from the wrist','20 Dec'],[45,'End of the game: Spectate or Leave, Play again','21 Dec'],[46,'A bankruptcy raises the building and mortgage events it causes','21 Dec'],[47,'Bankruptcy sends properties back to the bank; bankrupt pawns hidden','21 Dec'],[48,'Q4: two Chance tiles and two tax tiles (T26); income tax 10% of cash, repairs cards per building','21 Dec'],[49,'Visual direction: keep models, richer low-poly tiles and environment, not flat shading (T24)','21 Dec']].reverse();
+const D=[[1,'Rules in a pure C# Core','Nov'],[2,'Commands in, events out','Nov'],[3,'The UI assembly never references Gameplay','Nov'],[4,'Physical dice are authoritative','Nov'],[5,'Small board: 24 tiles, 1 die','Nov'],[6,'Monopoly rules subset','Dec'],[7,'VR comfort first','Dec'],[8,'One scene for desktop and VR','Dec'],[9,'One local human, hot-seat otherwise','Dec'],[10,'Menu choices carried by a static GameSetup','Dec'],[11,'Pause = timeScale 0, presentation on unscaled time','Dec'],[12,'Prefabs edited by hand','Dec'],[13,'Trunk-based on main','15 Dec'],[14,'Local multi-agent workflow','15 Dec'],[15,'MainScene is the game scene; dev copies for scene work','15 Dec'],[16,'Last player standing is the only win condition','15 Dec'],[17,'Optional jail fine','15 Dec'],[18,'UI layout: info on top, actions on the wrist, properties as a deck','15 Dec'],[19,'Buildings use the city models','15 Dec'],[20,'Auto end turn, on by default','15 Dec'],[21,'Debt phase before bankruptcy','15 Dec'],[22,'Difficulty mapping loaded from Resources','15 Dec'],[23,'Building models are the raw FBX, fitted by the view','15 Dec'],[24,'Dev toggles as Inspector checkboxes','16 Dec'],[25,'Static font atlases','16 Dec'],[26,'VR hand throw: the die waits in reach, physics decide','16 Dec'],[27,'Mortgage and selling buildings','16 Dec'],[28,'Temporary sell / mortgage buttons and debt row','16 Dec'],[29,'Jail fine: details of the choice','16 Dec'],[30,'Head-locked panels copy the camera pose','16 Dec'],[31,'No asset actions while in jail (house rule)','16 Dec'],[32,'Menu floor: invisible walls and no gravity','16 Dec'],[33,'City names below the colour strip, one colour','16 Dec'],[34,'The wrist HUD keeps only the action buttons','16 Dec'],[35,'Bot money policy: build, unmortgage, liquidate','16 Dec'],[36,'Trading: house rules and bot valuation','16 Dec'],[37,'The properties deck replaces the side cards','16 Dec'],[38,'Quiz: series in the turn flow, a panel for humans','16 Dec'],[39,'Bots answer quizzes with a per-profile accuracy','16 Dec'],[40,'Fun facts: a small non-blocking card','16 Dec'],[41,'Play area walls on the Board prefab, sized at runtime','20 Dec'],[42,'Debt UX: banner, deck and two wrist buttons','20 Dec'],[43,'Cheat panel: validated cheats through Core','20 Dec'],[44,'Trade screen opened from the wrist','20 Dec'],[45,'End of the game: Spectate or Leave, Play again','21 Dec'],[46,'A bankruptcy raises the building and mortgage events it causes','21 Dec'],[47,'Bankruptcy sends properties back to the bank; bankrupt pawns hidden','21 Dec'],[48,'Q4: two Chance tiles and two tax tiles (T26); income tax 10% of cash, repairs cards per building','21 Dec'],[49,'Visual direction: keep models, richer low-poly tiles and environment, not flat shading (T24)','21 Dec'],[50,'Q18: stalemate fixes become rule options in a Rules menu with a Classic preset (T27)','23 Dec'],[51,'Q22: 28 tiles, luxury tax $100, income tax 10% with a threshold, classic Chance deck (T26)','23 Dec'],[52,'All money amounts are multiples of $10; income tax threshold $200 (T28, T26)','23 Dec'],[53,'Rules remembered between games; chance moves go to a random city or airport (T27, T26)','23 Dec']].sort((a,b)=>b[0]-a[0]);
 const dec=document.getElementById('dec'),q=document.getElementById('q');
 const drawD=()=>{const s=q.value.trim().toLowerCase();const r=D.filter(d=>!s||d[1].toLowerCase().includes(s)||('d'+d[0])===s);dec.innerHTML=r.length?r.map(d=>`<li><b>D${d[0]}</b><span style="color:var(--ink);font-size:16px;display:inline">${esc(d[1])}</span><small>${esc(d[2])}</small></li>`).join(''):'<li>No decision matches.</li>'};
 q.addEventListener('input',drawD);drawD();
