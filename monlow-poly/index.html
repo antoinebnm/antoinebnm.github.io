@@ -158,7 +158,7 @@ const T=[
 ['T16a','Trading rules and bots','Trading','done',3,'PR #28','Official trade rules, bots accept or refuse by valuation; only humans propose.'],
 ['T16b','Trade screen','Trading','done',4,'PR #30','Wrist Trade button: pick a card, add cash or properties, live verdict, Propose.'],
 ['T17','Buy on the tile','UI','rev','','Wave 5, in progress','A low-poly wooden sign on the property tile replaces the Buy popup. Everyone sees it; only the player whose turn it is can use it, once on the tile.'],
-['T18','Arrow to the target tile','Gameplay','rev','','Wave 5, in progress','A rotating holographic arrow floating over the tile you must walk to.'],
+['T18','Arrow to the target tile','Gameplay','rev','','Wave 5, built, waiting for T17','A spinning cyan hologram arrow over the tile you must walk to; fades as you get close. In VR a small guide arrow points to the target when it is behind you. 604 tests pass.'],
 ['T19','Board walls, quiz $100','Scenes','done',4,'PR #30','Invisible walls around the board, dice kept on it. Quiz pays $100 a question; auto end waits for the result.'],
 ['T20','Tutorial','UI','todo','','After T17','A guided, skippable first game: roll, walk, buy, build, jail, trade. Design first.'],
 ['T21','Cheat panel','UI + Core','done',4,'PR #30','Enable Cheats checkbox: give properties, set houses, money, move, jail, force the next roll.'],
@@ -213,7 +213,7 @@ document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(
 
 const N=[
 ['T17','Buy sign on the tile (agent working)','Wooden sign, visible to all, usable by the current player on the tile.'],
-['T18','Holographic arrow (agent working)','Rotating arrow over the target tile; then your playtest of wave 5.'],
+['T18','Holographic arrow built','Waiting for T17, then merge into wave/5 and your playtest.'],
 ['Globe','globe_icons on hold','Review sent to the author; integrate when their update lands.'],
 ['Headset','Quest check of wave 4','Ray reach, text size and Y binding on the trade, cheat and end panels.'],
 ['Pawn','Download the businessman pawn','Original format (likely FBX) into Assets/Art/Models/Pawns. Integrated as is in T24, with idle and walk and a credit.'],
