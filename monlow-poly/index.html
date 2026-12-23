@@ -85,7 +85,7 @@ footer{color:var(--mute);font-size:14px}
 <p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 4 merged on 21 Dec (PR #30). Wave 5 (buy sign on the tile, target arrow, hologram halo): fixes merged, waiting for the second playtest.</p>
 </div>
 <div class="figs">
-<div class="fig"><b>644</b><span>EditMode tests passing</span></div>
+<div class="fig"><b>646</b><span>EditMode tests passing</span></div>
 <div class="fig"><b>7</b><span>PRs merged since 15 Dec</span></div>
 <div class="fig"><b>51</b><span>decisions logged</span></div>
 <div class="fig acc"><b>10</b><span>tasks left</span></div>
@@ -212,7 +212,7 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
-['Playtest','Wave 5 second playtest','Fixes merged on branch wave/5-fixes, 644 tests pass. Then PR.'],
+['Playtest','Wave 5 second playtest','Fixes on branch wave/5: sign on the colour strip, bigger floor arrow, hologram halo, VR dice that drop in at your feet. 646 tests pass. Then PR.'],
 ['Globe','globe_icons on hold','Review sent to the author; integrate when their update lands.'],
 ['Headset','Quest check of wave 4','Ray reach, text size and Y binding on the trade, cheat and end panels.'],
 ['Pawn','Download the businessman pawn','Original format (likely FBX) into Assets/Art/Models/Pawns. Integrated as is in T24, with idle and walk and a credit.'],
