@@ -82,10 +82,10 @@ footer{color:var(--mute);font-size:14px}
 <header>
 <div>
 <h1>Monlow-poly: 20 of 30 tasks shipped</h1>
-<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 4 merged on 21 Dec (PR #30). Wave 5 (buy sign on the tile, target arrow): playtest fixes in progress.</p>
+<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 4 merged on 21 Dec (PR #30). Wave 5 (buy sign on the tile, target arrow, hologram halo): fixes merged, waiting for the second playtest.</p>
 </div>
 <div class="figs">
-<div class="fig"><b>633</b><span>EditMode tests passing</span></div>
+<div class="fig"><b>644</b><span>EditMode tests passing</span></div>
 <div class="fig"><b>7</b><span>PRs merged since 15 Dec</span></div>
 <div class="fig"><b>51</b><span>decisions logged</span></div>
 <div class="fig acc"><b>10</b><span>tasks left</span></div>
@@ -157,8 +157,8 @@ const T=[
 ['T15','Static fonts','Art / UI','done',2,'PR #27','Kabel atlases made static: no more font asset churn in git.'],
 ['T16a','Trading rules and bots','Trading','done',3,'PR #28','Official trade rules, bots accept or refuse by valuation; only humans propose.'],
 ['T16b','Trade screen','Trading','done',4,'PR #30','Wrist Trade button: pick a card, add cash or properties, live verdict, Propose.'],
-['T17','Buy on the tile','UI','rev','','Wave 5, playtest fix','A low-poly wooden sign replaces the Buy popup. Everyone sees it; only the current player on the tile can use it. Playtest fix in progress: the sign moves onto the tile\u2019s colour strip.'],
-['T18','Arrow to the target tile','Gameplay','rev','','Wave 5, playtest fix','Redesign in progress: a flat hologram arrow on the floor, about 1 m around the player, pointing at the target tile. The floating arrow and the guide are gone. The tile halo is being redone in the same cyan hologram style, visible from across the board.'],
+['T17','Buy on the tile','UI','rev','','Wave 5, second playtest','A low-poly wooden sign on the tile\u2019s colour strip replaces the Buy popup (airports: the name band). Everyone sees it; only the current player on the tile can use it. On desktop it faces the screen and stays on screen.'],
+['T18','Arrow to the target tile','Gameplay','rev','','Wave 5, second playtest','A flat cyan hologram arrow on the floor, 1.2 m around the VR player, pointing at the target tile and fading near it. The tile halo is now a cyan hologram frame with a low light wall, visible from across the board.'],
 ['T19','Board walls, quiz $100','Scenes','done',4,'PR #30','Invisible walls around the board, dice kept on it. Quiz pays $100 a question; auto end waits for the result.'],
 ['T20','Tutorial','UI','todo','','After T17','A guided, skippable first game: roll, walk, buy, build, jail, trade. Design first.'],
 ['T21','Cheat panel','UI + Core','done',4,'PR #30','Enable Cheats checkbox: give properties, set houses, money, move, jail, force the next roll.'],
@@ -212,7 +212,7 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
-['Fixes','Wave 5 playtest fixes (agents working)','Sign on the colour strip; floor arrow around the player. Then a second playtest and the PR.'],
+['Playtest','Wave 5 second playtest','Fixes merged on branch wave/5-fixes, 644 tests pass. Then PR.'],
 ['Globe','globe_icons on hold','Review sent to the author; integrate when their update lands.'],
 ['Headset','Quest check of wave 4','Ray reach, text size and Y binding on the trade, cheat and end panels.'],
 ['Pawn','Download the businessman pawn','Original format (likely FBX) into Assets/Art/Models/Pawns. Integrated as is in T24, with idle and walk and a credit.'],
