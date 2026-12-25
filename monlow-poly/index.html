@@ -212,7 +212,7 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
-['PR','Wave 5 in PR #32','Buy sign, ground arrow, hologram halo, dice drop-in. 647 tests pass. Waiting for your merge, then wave 6 (T28 money review first).'],
+['PR','Wave 5 in PR #32, LFS hook fix in PR #33','Wave 5: buy sign, ground arrow, hologram halo, dice drop-in (647 tests). PR #33: pushes upload LFS files on the first try. Then wave 6 (T28 money review first).'],
 ['Globe','globe_icons on hold','Review sent to the author; integrate when their update lands.'],
 ['Headset','Quest check of wave 4','Ray reach, text size and Y binding on the trade, cheat and end panels.'],
 ['Pawn','Download the businessman pawn','Original format (likely FBX) into Assets/Art/Models/Pawns. Integrated as is in T24, with idle and walk and a credit.'],
