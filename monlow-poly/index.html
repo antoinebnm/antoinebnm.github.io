@@ -81,14 +81,14 @@ footer{color:var(--mute);font-size:14px}
 <div class="wrap">
 <header>
 <div>
-<h1>Monlow-poly: 20 of 30 tasks shipped</h1>
-<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 4 merged on 21 Dec (PR #30). Wave 5 (buy sign on the tile, ground arrow, hologram halo) is in PR #32, waiting for merge.</p>
+<h1>Monlow-poly: 22 of 31 tasks shipped</h1>
+<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 5 merged on 25 Dec (PR #32). Wave 6 in progress: money review, rules menu with bot trading and auctions, globe pins.</p>
 </div>
 <div class="figs">
 <div class="fig"><b>647</b><span>EditMode tests passing</span></div>
 <div class="fig"><b>7</b><span>PRs merged since 15 Dec</span></div>
 <div class="fig"><b>51</b><span>decisions logged</span></div>
-<div class="fig acc"><b>10</b><span>tasks left</span></div>
+<div class="fig acc"><b>9</b><span>tasks left</span></div>
 </div>
 </header>
 <div class="game">
@@ -130,7 +130,7 @@ footer{color:var(--mute);font-size:14px}
 </section>
 
 <section class="band" style="padding-top:0">
-<div class="wrap"><footer>Snapshot of the project's STATUS and DECISIONS docs, updated 23 Dec 2026 (wave 5 merged, waiting for playtest). D entries come from DECISIONS.md; P entries are plan decisions recorded in STATUS.md.</footer></div>
+<div class="wrap"><footer>Snapshot of the project's STATUS and DECISIONS docs, updated 25 Dec 2026 (wave 5 merged, waiting for playtest). D entries come from DECISIONS.md; P entries are plan decisions recorded in STATUS.md.</footer></div>
 </section>
 
 <script>
@@ -157,8 +157,8 @@ const T=[
 ['T15','Static fonts','Art / UI','done',2,'PR #27','Kabel atlases made static: no more font asset churn in git.'],
 ['T16a','Trading rules and bots','Trading','done',3,'PR #28','Official trade rules, bots accept or refuse by valuation; only humans propose.'],
 ['T16b','Trade screen','Trading','done',4,'PR #30','Wrist Trade button: pick a card, add cash or properties, live verdict, Propose.'],
-['T17','Buy on the tile','UI','rev','','Wave 5, second playtest','A low-poly wooden sign on the tile\u2019s colour strip replaces the Buy popup (airports: the name band). Everyone sees it; only the current player on the tile can use it. On desktop it faces the screen and stays on screen.'],
-['T18','Arrow to the target tile','Gameplay','rev','','Wave 5, second playtest','A flat cyan hologram arrow (0.8 m) on the floor, 2 m ahead of the VR player, pointing at the target tile and fading near it. The tile halo is a cyan hologram frame and light wall: 0.4 m within 5 m, growing to 2.5 m from 15 m away, like a beacon.'],
+['T17','Buy on the tile','UI','done','','Wave 5, PR #32','A low-poly wooden sign on the tile\u2019s colour strip replaces the Buy popup. Everyone sees it; only the current player on the tile can use it.'],
+['T18','Arrow to the target tile','Gameplay','done','','Wave 5, PR #32','A flat cyan hologram arrow on the floor ahead of the VR player points at the target tile; the tile halo is a hologram frame and wall that grows with distance.'],
 ['T19','Board walls, quiz $100','Scenes','done',4,'PR #30','Invisible walls around the board, dice kept on it. Quiz pays $100 a question; auto end waits for the result.'],
 ['T20','Tutorial','UI','todo','','After T17','A guided, skippable first game: roll, walk, buy, build, jail, trade. Design first.'],
 ['T21','Cheat panel','UI + Core','done',4,'PR #30','Enable Cheats checkbox: give properties, set houses, money, move, jail, force the next roll.'],
@@ -170,7 +170,7 @@ const T=[
 ['T27','Rules menu','Gameplay + Menu','todo','','Wave 6','A Rules screen before the game: Classic preset by default, plus options such as bots trading with each other, auctions, starting money, quiz settings, jail fine and tax threshold. Remembered between games.'],
 ['T28','Money values review','Core','todo','','Wave 6','Keep every amount a multiple of $10: today rents of 4 to 35, airport rent 25, mortgages of 175, +10% lifts (33, 55, 77), 50% building sales (25, 75). Rebalance and rerun the simulations.'],
 ['Quiz','Quiz and fun facts','Content','done','','PR #29','Quiz on Start and the Quiz corner, $100 a right answer; fun fact cards for humans.'],
-['Globe','Globe city pins','Content','rev','','Branch globe_icons','Pins coloured by owner, purchase laser, city info panel. Reviewed 21 Dec and sent back to its author; waiting for their update.']
+['Globe','Globe city pins','Content','todo','6','Wave 6, being ported','The author redid the branch. It is being ported onto main: pins coloured by owner, a short purchase cue, city photo and flag; adjusted to keep the VR view clean.'],
 ];
 // 8x8 ring, clockwise from bottom-right corner (like a real board)
 const ring=[];
@@ -212,8 +212,7 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
-['PR','Wave 5 in PR #32, LFS hook fix in PR #33','Wave 5: buy sign, ground arrow, hologram halo, dice drop-in (647 tests). PR #33: pushes upload LFS files on the first try. Then wave 6 (T28 money review first).'],
-['Globe','globe_icons on hold','Review sent to the author; integrate when their update lands.'],
+['Wave 6','T28, T27 and the globe port (agents working)','Then T26 (28 tiles) once T28 is merged, then T24 (visual pass, businessman pawn). All merged into wave/6, then one PR. T25 needs a Quest session from you.'],
 ['Headset','Quest check of wave 4','Ray reach, text size and Y binding on the trade, cheat and end panels.'],
 ['Pawn','Download the businessman pawn','Original format (likely FBX) into Assets/Art/Models/Pawns. Integrated as is in T24, with idle and walk and a credit.'],
 ['T20','Tutorial','Design first, once T17 is in.'],
@@ -222,7 +221,6 @@ const N=[
 ];
 document.getElementById('next').innerHTML=N.map(n=>`<li><b>${esc(n[0])}</b>${esc(n[1])}${n[2]?`<span>${esc(n[2])}</span>`:''}</li>`).join('');
 const Q=[
-['Globe','globe_icons: waiting for the author\u2019s update after the 21 Dec review.']
 ];
 document.getElementById('qs').innerHTML=Q.map(q=>`<li><b>${esc(q[0])}</b>${esc(q[1])}</li>`).join('');
 
