@@ -82,7 +82,7 @@ footer{color:var(--mute);font-size:14px}
 <header>
 <div>
 <h1>Monlow-poly: 22 of 31 tasks shipped</h1>
-<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 5 merged on 25 Dec (PR #32). Wave 6 in progress: money review, rules menu with bot trading and auctions, globe pins.</p>
+<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 5 merged on 25 Dec (PR #32). Wave 6: money review, rules menu, 28 tiles with Chance and taxes and globe pins are merged; the visual pass is in progress.</p>
 </div>
 <div class="figs">
 <div class="fig"><b>647</b><span>EditMode tests passing</span></div>
@@ -166,11 +166,11 @@ const T=[
 ['T23','Minimap','UI','later','','Later','Top-down camera of the board on a world-space panel: pawns, owners, target tile.'],
 ['T24','Visual pass: tiles and environment','Art / UI','todo','','Wave 6','Models stay as they are (Earth, businessman pawn, buildings). Low-poly but not flat shading: richer tiles (bevels, trim, colour variation, lit materials) and an environment around the board (sky, ground, props, baked light and AO). Pawn integrated and credited.'],
 ['T25','Quest performance budget','Gameplay','todo','','Wave 6','Measure on Quest (72 Hz, 100 to 200 draw calls, under about 1M triangles), then atlas, instancing, LODs, baked lighting, ASTC.'],
-['T26','Chance and tax tiles','Core','todo','','Wave 6','28 tiles: a new tile at position 5 of each row. Chance on rows 1 and 3 (the classic deck, adapted), income tax on row 2 (10% of cash rounded to $10, none below $200), luxury tax $100 on row 4. Chance move cards go to a random city or airport. Needs T28 first.'],
-['T27','Rules menu','Gameplay + Menu','todo','','Wave 6','A Rules screen before the game: Classic preset by default, plus options such as bots trading with each other, auctions, starting money, quiz settings, jail fine and tax threshold. Remembered between games.'],
-['T28','Money values review','Core','todo','','Wave 6','Keep every amount a multiple of $10: today rents of 4 to 35, airport rent 25, mortgages of 175, +10% lifts (33, 55, 77), 50% building sales (25, 75). Rebalance and rerun the simulations.'],
+['T26','Chance and tax tiles','Core','rev','6','Wave 6, merged on wave/6','28 tiles: Chance on rows 1 and 3, income tax (10% of cash from $200) and luxury tax ($100). 16-card deck with random city and airport moves, get out of jail free.'],
+['T27','Rules menu','Gameplay + Menu','rev','6','Wave 6, merged on wave/6','Rules menu (Classic preset, saved between games): starting money, jail fine, quiz, income tax threshold, bot-to-bot trading (ends every stalled bots-only game), auctions on the buy sign.'],
+['T28','Money values review','Core','rev','6','Wave 6, merged on wave/6','Every amount is a multiple of $10: one rounding helper, rebalanced rents and prices, board prices generated from the data.'],
 ['Quiz','Quiz and fun facts','Content','done','','PR #29','Quiz on Start and the Quiz corner, $100 a right answer; fun fact cards for humans.'],
-['Globe','Globe city pins','Content','todo','6','Wave 6, being ported','The author redid the branch. It is being ported onto main: pins coloured by owner, a short purchase cue, city photo and flag; adjusted to keep the VR view clean.'],
+['Globe','Globe city pins','Content','rev','6','Wave 6, merged on wave/6','Ported from the teammate branch: pins coloured by owner, a 3 s purchase beam, city photo and flag on the fun fact card. Photo sources to confirm.'],
 ];
 // 8x8 ring, clockwise from bottom-right corner (like a real board)
 const ring=[];
@@ -212,7 +212,7 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
-['Wave 6','T28, T27 and the globe port (agents working)','Then T26 (28 tiles) once T28 is merged, then T24 (visual pass, businessman pawn). All merged into wave/6, then one PR. T25 needs a Quest session from you.'],
+['Wave 6','T28, T27, T26 and the globe merged; T24 in progress','832 tests pass on wave/6, scenes wired. T24 (visual pass, businessman pawn) is the last piece, then one PR. T25 needs a Quest session from you.'],
 ['Headset','Quest check of wave 4','Ray reach, text size and Y binding on the trade, cheat and end panels.'],
 ['Pawn','Download the businessman pawn','Original format (likely FBX) into Assets/Art/Models/Pawns. Integrated as is in T24, with idle and walk and a credit.'],
 ['T20','Tutorial','Design first, once T17 is in.'],
