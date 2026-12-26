@@ -221,6 +221,7 @@ const N=[
 ];
 document.getElementById('next').innerHTML=N.map(n=>`<li><b>${esc(n[0])}</b>${esc(n[1])}${n[2]?`<span>${esc(n[2])}</span>`:''}</li>`).join('');
 const Q=[
+['Q24','Locomotion modes (idea from Half-Life: Alyx, 26 Dec): teleport (blink), teleport (shift/slip), smooth walking. Settings choice once the UI branch lands; recommended default: blink teleport, with smooth walking kept as an option.'],
 ];
 document.getElementById('qs').innerHTML=Q.map(q=>`<li><b>${esc(q[0])}</b>${esc(q[1])}</li>`).join('');
 
