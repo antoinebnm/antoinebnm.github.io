@@ -82,7 +82,7 @@ footer{color:var(--mute);font-size:14px}
 <header>
 <div>
 <h1>Monlow-poly: 22 of 31 tasks shipped</h1>
-<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 5 merged on 25 Dec (PR #32). Wave 6 (rules menu, 28 tiles with Chance and taxes, round money, globe pins, island environment and businessman pawn) is in PR #34, waiting for your playtest.</p>
+<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 5 merged on 25 Dec (PR #32). Wave 6 (rules menu, 28 tiles with Chance and taxes, round money, globe pins, island environment and businessman pawn) is playtested on desktop (PR #34).</p>
 </div>
 <div class="figs">
 <div class="fig"><b>856</b><span>EditMode tests passing</span></div>
@@ -212,7 +212,7 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
-['Playtest','Wave 6 in PR #34','Rules menu, 28 tiles with Chance and taxes, round money, globe pins, island and businessman pawn. 856 tests pass; visuals checked only in renders so far. Then T25 on the Quest and T20 tutorial.'],
+['Merge','Wave 6 playtested on desktop, PR #34','Looks good on desktop (XR simulator), 26 Dec. Pawn trimmed to idle, walk and run, sitting clips kept for the table mode. Open: leaving the board through the walls (head-driven motion). Next: T25 on the Quest, then T20 tutorial.'],
 ['Headset','Quest check of wave 4','Ray reach, text size and Y binding on the trade, cheat and end panels.'],
 ['Pawn','Download the businessman pawn','Original format (likely FBX) into Assets/Art/Models/Pawns. Integrated as is in T24, with idle and walk and a credit.'],
 ['T20','Tutorial','Design first, once T17 is in.'],
