@@ -162,7 +162,7 @@ const T=[
 ['T19','Board walls, quiz $100','Scenes','done',4,'PR #30','Invisible walls around the board, dice kept on it. Quiz pays $100 a question; auto end waits for the result.'],
 ['T20','Tutorial','UI','todo','','After T17','A guided, skippable first game: roll, walk, buy, build, jail, trade. Design first.'],
 ['T21','Cheat panel','UI + Core','done',4,'PR #30','Enable Cheats checkbox: give properties, set houses, money, move, jail, force the next roll.'],
-['T22','Tabletop mode (VR)','Gameplay / UI','later','','Later','Switch to a Monopoly set on a table with players seated around it; pawns move by themselves.'],
+['T22','Tabletop mode (VR)','Gameplay / UI','later','','Later','Switch to a Monopoly set on a table with players seated around it; pawns move by themselves. Also design that room as the immersive environment (Q25), the island kept as an alternative.'],
 ['T23','Minimap','UI','later','','Later','Top-down camera of the board on a world-space panel: pawns, owners, target tile.'],
 ['T24','Visual pass: tiles and environment','Art / UI','rev','6','Wave 6, PR #34','The board on a stone terrace on a low-poly island: gradient sky, one warm sun with soft shadows, bevelled tiles. The businessman pawn in your colour, idle, walking and running, a little taller than a standing player and facing its path from the start. About 61k triangles.'],
 ['T25','Quest performance budget','Gameplay','todo','','Wave 6','Measure on Quest (72 Hz, 100 to 200 draw calls, under about 1M triangles), then atlas, instancing, LODs, baked lighting, ASTC.'],
@@ -221,6 +221,7 @@ const N=[
 ];
 document.getElementById('next').innerHTML=N.map(n=>`<li><b>${esc(n[0])}</b>${esc(n[1])}${n[2]?`<span>${esc(n[2])}</span>`:''}</li>`).join('');
 const Q=[
+['Q25','With T22: the table room as the immersive environment. Stand on the board on a giant table in a house interior, players seated around as giants; table view is the same room at normal scale. The island stays as an alternative environment. Headset prototype first to check the giant scale.'],
 ];
 document.getElementById('qs').innerHTML=Q.map(q=>`<li><b>${esc(q[0])}</b>${esc(q[1])}</li>`).join('');
 
