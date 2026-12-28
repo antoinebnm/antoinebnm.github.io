@@ -82,7 +82,7 @@ footer{color:var(--mute);font-size:14px}
 <header>
 <div>
 <h1>Monlow-poly: 22 of 31 tasks shipped</h1>
-<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 6 merged on 28 Dec (PR #34). Wave 7 in progress: the guided tutorial (T20) and the wrist minimap (T23).</p>
+<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 6 merged on 28 Dec (PR #34). Wave 7 (guided tutorial, wrist minimap) is merged on wave/7 and waiting for your playtest.</p>
 </div>
 <div class="figs">
 <div class="fig"><b>856</b><span>EditMode tests passing</span></div>
@@ -160,10 +160,10 @@ const T=[
 ['T17','Buy on the tile','UI','done','','Wave 5, PR #32','A low-poly wooden sign on the tile\u2019s colour strip replaces the Buy popup. Everyone sees it; only the current player on the tile can use it.'],
 ['T18','Arrow to the target tile','Gameplay','done','','Wave 5, PR #32','A flat cyan hologram arrow on the floor ahead of the VR player points at the target tile; the tile halo is a hologram frame and wall that grows with distance.'],
 ['T19','Board walls, quiz $100','Scenes','done',4,'PR #30','Invisible walls around the board, dice kept on it. Quiz pays $100 a question; auto end waits for the result.'],
-['T20','Tutorial','UI + Menu','rev','7','Wave 7, feat/tutorial','A Tutorial button in the menu: a scripted short game against one bot with set dice (roll, walk, buy, rent, build, Chance, jail, trade). Short hints in the world, skippable, replayable.'],
+['T20','Tutorial','UI + Menu','rev','7','Wave 7, merged on wave/7','A Tutorial button in the menu: a scripted short game against one bot with set dice (roll, walk, buy, rent, build, Chance, jail, trade). Short hints in the world, skippable, replayable.'],
 ['T21','Cheat panel','UI + Core','done',4,'PR #30','Enable Cheats checkbox: give properties, set houses, money, move, jail, force the next roll.'],
 ['T22','Tabletop mode (VR)','Gameplay / UI','later','','Later','Switch to a Monopoly set on a table with players seated around it; pawns move by themselves. Also design that room as the immersive environment (Q25), the island kept as an alternative.'],
-['T23','Minimap','UI','rev','7','Wave 7, feat/minimap','On the wrist HUD with a toggle button, hidden by default: tiles, owners, pawns, the target tile. Cheap on the Quest.'],
+['T23','Minimap','UI','rev','7','Wave 7, merged on wave/7','On the wrist HUD with a toggle button, hidden by default: tiles, owners, pawns, the target tile. Cheap on the Quest.'],
 ['T24','Visual pass: tiles and environment','Art / UI','done','6','PR #34','The board on a stone terrace on a low-poly island: gradient sky, one warm sun with soft shadows, bevelled tiles. The businessman pawn in your colour, idle, walking and running, sized to your height in VR (1.7 m otherwise) and facing its path from the start. About 61k triangles.'],
 ['T25','Quest performance budget','Gameplay','todo','','Wave 6','Measure on Quest (72 Hz, 100 to 200 draw calls, under about 1M triangles), then atlas, instancing, LODs, baked lighting, ASTC.'],
 ['T26','Chance and tax tiles','Core','done','6','PR #34','28 tiles: Chance on rows 1 and 3, income tax (10% of cash from $200) and luxury tax ($100). 16-card deck with random city and airport moves, get out of jail free.'],
@@ -212,7 +212,7 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
-['Wave 7','Two workers in parallel: T20 tutorial and T23 wrist minimap','Started 28 Dec on wave/7. Then a playtest by you.'],
+['Playtest','Wave 7 on wave/7: the tutorial (menu, Tutorial button) and the wrist minimap (Show map)','Both merged and wired 28 Dec, 945 tests pass. Your playtest next, then the PR.'],
 ['Wave 8','Room interior and view swap (T22, Q25); review of the teammate sound and UX branch (feat/ui-menus: sounds, music, UI animations, haptics); T25 Quest budget',''],
 ];
 document.getElementById('next').innerHTML=N.map(n=>`<li><b>${esc(n[0])}</b>${esc(n[1])}${n[2]?`<span>${esc(n[2])}</span>`:''}</li>`).join('');
