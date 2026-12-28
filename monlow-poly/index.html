@@ -82,7 +82,7 @@ footer{color:var(--mute);font-size:14px}
 <header>
 <div>
 <h1>Monlow-poly: 22 of 31 tasks shipped</h1>
-<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 5 merged on 25 Dec (PR #32). Wave 6 (rules menu, 28 tiles with Chance and taxes, round money, globe pins, island environment and businessman pawn) is playtested on desktop (PR #34).</p>
+<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 5 merged on 25 Dec (PR #32). Wave 6 (rules menu, 28 tiles with Chance and taxes, round money, globe pins, island environment and businessman pawn) is playtested on desktop and on the Quest, and closed on 28 Dec: waiting for the merge of PR #34.</p>
 </div>
 <div class="figs">
 <div class="fig"><b>856</b><span>EditMode tests passing</span></div>
@@ -212,12 +212,12 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
+['Merge','Wave 6 closed, PR #34 ready to merge','Headset playtest done 28 Dec: pawn height matched to the player, globe pin hover, gravity and steps onto the board, a landing pause. Temporary height probe removed. 893 tests pass.'],
 ['Merge','Wave 6 playtested on desktop, PR #34','Looks good on desktop (XR simulator), 26 Dec. Pawn trimmed to idle, walk and run, sitting clips kept for the table mode. Leaving the board fixed: walls at the terrace edge, fade to dark past them, camera held in the simulator (D64). Next: T25 on the Quest, then T20 tutorial.'],
 ['Headset','Quest check of wave 4','Ray reach, text size and Y binding on the trade, cheat and end panels.'],
 ['Pawn','Download the businessman pawn','Original format (likely FBX) into Assets/Art/Models/Pawns. Integrated as is in T24, with idle and walk and a credit.'],
 ['T20','Tutorial','Design first, once T17 is in.'],
-['Wave 6','T28 money review, then T26 chance and tax tiles; T27 rules menu; T24 visual pass, then T25 Quest budget','After T17 and T18.'],
-['Later','T22 tabletop mode, T23 minimap, animations, auctions, sounds and haptics','']
+['Next','Four major updates, to pace up: T20 tutorial; sounds, UI and UX; T23 minimap; room interior scenery and the view swap (T22, Q25)','After the merge of wave 6.']
 ];
 document.getElementById('next').innerHTML=N.map(n=>`<li><b>${esc(n[0])}</b>${esc(n[1])}${n[2]?`<span>${esc(n[2])}</span>`:''}</li>`).join('');
 const Q=[
