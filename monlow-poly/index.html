@@ -170,7 +170,7 @@ const T=[
 ['T27','Rules menu','Gameplay + Menu','done','6','PR #34','Rules menu (Classic preset, saved between games): starting money, jail fine, quiz, income tax threshold, bot-to-bot trading (ends every stalled bots-only game), auctions on the buy sign.'],
 ['T28','Money values review','Core','done','6','PR #34','Every amount is a multiple of $10: one rounding helper, rebalanced rents and prices, board prices generated from the data.'],
 ['T29','Cheats checkbox in the rules menu','Menu','rev','8','Wave 8, merged on wave/8','A Cheats toggle on the rules screen before the game, so the cheat panel works in a build. Off by default, ignored by the tutorial.'],
-['T30','Save and Continue (no Multiplayer)','Core + Menu','rev','8','Wave 8, in progress (from wave/7)','Multiplayer removed. A Continue button loads the saved game (greyed if none). Auto-save when leaving; tutorial saved only once finished and continued; a new game overwrites; a finished game clears it.'],
+['T30','Save and Continue (no Multiplayer)','Core + Menu','rev','8','Wave 8, merged on wave/8','Multiplayer removed. A Continue button loads the saved game (greyed if none). Auto-save when leaving; tutorial saved only once finished and continued; a new game overwrites; a finished game clears it.'],
 ['T31','Menu in the room','Menu + Art','later','','Wave 9','The menu scene as a view from above the room: the table and board far below, the platform kept under the player.'],
 ['Quiz','Quiz and fun facts','Content','done','','PR #29','Quiz on Start and the Quiz corner, $100 a right answer; fun fact cards for humans.'],
 ['Globe','Globe city pins','Content','done','6','PR #34','Ported from the teammate branch: pins coloured by owner, a 3 s purchase beam, city photo and flag on the fun fact card. Photo sources to confirm.'],
@@ -215,7 +215,7 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
-['Playtest','wave/8 (pushed): the room prototype scene (Dev/T22_RoomPrototype), OVR Metrics with houses everywhere, the Cheats checkbox in Rules. T30 save + Continue joins when done.','PR #35 (wave 7) merged 29 Dec. 982 tests pass on wave/8.'],
+['Playtest','wave/8 complete and pushed: Continue and the save, the Cheats checkbox, the room prototype scene (Dev/T22_RoomPrototype), OVR Metrics with houses everywhere','1017 tests pass. Then the wave 8 PR.'],
 ['Wave 8','Room prototype (feat/room-prototype) and Quest budget (chore/quest-perf) built, waiting for the headset. T29 cheats checkbox and T30 save + Continue in progress from wave/7. Then wave 9: view swap, room as the game scene, menu in the room (T31), feat/ui-menus review.',''],
 ];
 document.getElementById('next').innerHTML=N.map(n=>`<li><b>${esc(n[0])}</b>${esc(n[1])}${n[2]?`<span>${esc(n[2])}</span>`:''}</li>`).join('');
