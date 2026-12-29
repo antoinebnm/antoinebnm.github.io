@@ -216,7 +216,7 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
-['Playtest','wave/8 playtested: all good (Continue, Cheats, room, OVR with houses everywhere: 72 fps, GPU ~50 %). Fixed: Cairo house roof','PR #36 open (wave/8 → main), waiting for the merge.'],
+['Playtest','wave/8 playtested: all good (Continue, Cheats, room, OVR with houses everywhere: 72 fps, GPU ~50 %). Fixed: Cairo house roof; Settings: Head height / Calibrate removed','PR #36 open (wave/8 → main), waiting for the merge.'],
 ['Wave 8','Room prototype (feat/room-prototype) and Quest budget (chore/quest-perf) built, waiting for the headset. T29 cheats checkbox and T30 save + Continue in progress from wave/7. Then wave 9: view swap, room as the game scene, menu in the room (T31), feat/ui-menus review.',''],
 ];
 document.getElementById('next').innerHTML=N.map(n=>`<li><b>${esc(n[0])}</b>${esc(n[1])}${n[2]?`<span>${esc(n[2])}</span>`:''}</li>`).join('');
