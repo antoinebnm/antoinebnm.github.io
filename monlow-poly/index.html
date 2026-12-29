@@ -82,7 +82,7 @@ footer{color:var(--mute);font-size:14px}
 <header>
 <div>
 <h1>Monlow-poly: 22 of 31 tasks shipped</h1>
-<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 5 merged on 25 Dec (PR #32). Wave 6 (rules menu, 28 tiles with Chance and taxes, round money, globe pins, island environment and businessman pawn) is playtested on desktop and on the Quest, and closed on 28 Dec: waiting for the merge of PR #34.</p>
+<p class="sub">Low-poly VR Monopoly, one colour group per real city. Wave 6 merged on 28 Dec (PR #34). Wave 7 (guided tutorial, wrist minimap) is merged on wave/7 and waiting for your playtest.</p>
 </div>
 <div class="figs">
 <div class="fig"><b>856</b><span>EditMode tests passing</span></div>
@@ -160,17 +160,20 @@ const T=[
 ['T17','Buy on the tile','UI','done','','Wave 5, PR #32','A low-poly wooden sign on the tile\u2019s colour strip replaces the Buy popup. Everyone sees it; only the current player on the tile can use it.'],
 ['T18','Arrow to the target tile','Gameplay','done','','Wave 5, PR #32','A flat cyan hologram arrow on the floor ahead of the VR player points at the target tile; the tile halo is a hologram frame and wall that grows with distance.'],
 ['T19','Board walls, quiz $100','Scenes','done',4,'PR #30','Invisible walls around the board, dice kept on it. Quiz pays $100 a question; auto end waits for the result.'],
-['T20','Tutorial','UI','todo','','After T17','A guided, skippable first game: roll, walk, buy, build, jail, trade. Design first.'],
+['T20','Tutorial','UI + Menu','done','7','PR #35','A Tutorial button in the menu: a scripted short game against one bot with set dice (roll, walk, buy, rent, build, Chance, jail, trade). Short hints in the world, skippable, replayable.'],
 ['T21','Cheat panel','UI + Core','done',4,'PR #30','Enable Cheats checkbox: give properties, set houses, money, move, jail, force the next roll.'],
-['T22','Tabletop mode (VR)','Gameplay / UI','later','','Later','Switch to a Monopoly set on a table with players seated around it; pawns move by themselves. Also design that room as the immersive environment (Q25), the island kept as an alternative.'],
-['T23','Minimap','UI','later','','Later','Top-down camera of the board on a world-space panel: pawns, owners, target tile.'],
-['T24','Visual pass: tiles and environment','Art / UI','rev','6','Wave 6, PR #34','The board on a stone terrace on a low-poly island: gradient sky, one warm sun with soft shadows, bevelled tiles. The businessman pawn in your colour, idle, walking and running, sized to your height in VR (1.7 m otherwise) and facing its path from the start. About 61k triangles.'],
-['T25','Quest performance budget','Gameplay','todo','','Wave 6','Measure on Quest (72 Hz, 100 to 200 draw calls, under about 1M triangles), then atlas, instancing, LODs, baked lighting, ASTC.'],
-['T26','Chance and tax tiles','Core','rev','6','Wave 6, PR #34','28 tiles: Chance on rows 1 and 3, income tax (10% of cash from $200) and luxury tax ($100). 16-card deck with random city and airport moves, get out of jail free.'],
-['T27','Rules menu','Gameplay + Menu','rev','6','Wave 6, PR #34','Rules menu (Classic preset, saved between games): starting money, jail fine, quiz, income tax threshold, bot-to-bot trading (ends every stalled bots-only game), auctions on the buy sign.'],
-['T28','Money values review','Core','rev','6','Wave 6, PR #34','Every amount is a multiple of $10: one rounding helper, rebalanced rents and prices, board prices generated from the data.'],
+['T22','Tabletop mode (VR)','Gameplay / UI','rev','8','Wave 8: room prototype built on feat/room-prototype (25x cosy room, dev scene T22_RoomPrototype), waiting for a headset check','Switch to a Monopoly set on a table with players seated around it; pawns move by themselves. Also design that room as the immersive environment (Q25), the island kept as an alternative.'],
+['T23','Minimap','UI','done','7','PR #35','On the wrist HUD with a toggle button, hidden by default: tiles, owners, pawns, the target tile. Cheap on the Quest.'],
+['T24','Visual pass: tiles and environment','Art / UI','done','6','PR #34','The board on a stone terrace on a low-poly island: gradient sky, one warm sun with soft shadows, bevelled tiles. The businessman pawn in your colour, idle, walking and running, sized to your height in VR (1.7 m otherwise) and facing its path from the start. About 61k triangles.'],
+['T25','Quest performance budget','Gameplay','rev','8','Wave 8 on chore/quest-perf: worst case 725 → 237 draw calls (one material per building, houses without shadows, MSAA 4x, foveation, 30 m shadows, lighter pins). Monuments not simplified. Headset check with OVR Metrics next','Measure on Quest (72 Hz, 100 to 200 draw calls), keep room for the high-poly monuments.'],
+['T26','Chance and tax tiles','Core','done','6','PR #34','28 tiles: Chance on rows 1 and 3, income tax (10% of cash from $200) and luxury tax ($100). 16-card deck with random city and airport moves, get out of jail free.'],
+['T27','Rules menu','Gameplay + Menu','done','6','PR #34','Rules menu (Classic preset, saved between games): starting money, jail fine, quiz, income tax threshold, bot-to-bot trading (ends every stalled bots-only game), auctions on the buy sign.'],
+['T28','Money values review','Core','done','6','PR #34','Every amount is a multiple of $10: one rounding helper, rebalanced rents and prices, board prices generated from the data.'],
+['T29','Cheats checkbox in the rules menu','Menu','rev','8','Wave 8, merged on wave/8','A Cheats toggle on the rules screen before the game, so the cheat panel works in a build. Off by default, ignored by the tutorial.'],
+['T30','Save and Continue (no Multiplayer)','Core + Menu','rev','8','Wave 8, merged on wave/8','Multiplayer removed. A Continue button loads the saved game (greyed if none). Auto-save when leaving; tutorial saved only once finished and continued; a new game overwrites; a finished game clears it.'],
+['T31','Menu in the room','Menu + Art','later','','Wave 9','The menu scene as a view from above the room: the table and board far below, the platform kept under the player.'],
 ['Quiz','Quiz and fun facts','Content','done','','PR #29','Quiz on Start and the Quiz corner, $100 a right answer; fun fact cards for humans.'],
-['Globe','Globe city pins','Content','rev','6','Wave 6, PR #34','Ported from the teammate branch: pins coloured by owner, a 3 s purchase beam, city photo and flag on the fun fact card. Photo sources to confirm.'],
+['Globe','Globe city pins','Content','done','6','PR #34','Ported from the teammate branch: pins coloured by owner, a 3 s purchase beam, city photo and flag on the fun fact card. Photo sources to confirm.'],
 ];
 // 8x8 ring, clockwise from bottom-right corner (like a real board)
 const ring=[];
@@ -212,12 +215,8 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
-['Merge','Wave 6 closed, PR #34 ready to merge','Headset playtest done 28 Dec: pawn height matched to the player, globe pin hover, gravity and steps onto the board, a landing pause. Temporary height probe removed. 893 tests pass.'],
-['Merge','Wave 6 playtested on desktop, PR #34','Looks good on desktop (XR simulator), 26 Dec. Pawn trimmed to idle, walk and run, sitting clips kept for the table mode. Leaving the board fixed: walls at the terrace edge, fade to dark past them, camera held in the simulator (D64). Next: T25 on the Quest, then T20 tutorial.'],
-['Headset','Quest check of wave 4','Ray reach, text size and Y binding on the trade, cheat and end panels.'],
-['Pawn','Download the businessman pawn','Original format (likely FBX) into Assets/Art/Models/Pawns. Integrated as is in T24, with idle and walk and a credit.'],
-['T20','Tutorial','Design first, once T17 is in.'],
-['Next','Four major updates, to pace up: T20 tutorial; sounds, UI and UX; T23 minimap; room interior scenery and the view swap (T22, Q25)','After the merge of wave 6.']
+['Playtest','wave/8 complete and pushed: Continue and the save, the Cheats checkbox, the room prototype scene (Dev/T22_RoomPrototype), OVR Metrics with houses everywhere','1017 tests pass. Then the wave 8 PR.'],
+['Wave 8','Room prototype (feat/room-prototype) and Quest budget (chore/quest-perf) built, waiting for the headset. T29 cheats checkbox and T30 save + Continue in progress from wave/7. Then wave 9: view swap, room as the game scene, menu in the room (T31), feat/ui-menus review.',''],
 ];
 document.getElementById('next').innerHTML=N.map(n=>`<li><b>${esc(n[0])}</b>${esc(n[1])}${n[2]?`<span>${esc(n[2])}</span>`:''}</li>`).join('');
 const Q=[
