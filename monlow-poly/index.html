@@ -162,10 +162,10 @@ const T=[
 ['T19','Board walls, quiz $100','Scenes','done',4,'PR #30','Invisible walls around the board, dice kept on it. Quiz pays $100 a question; auto end waits for the result.'],
 ['T20','Tutorial','UI + Menu','rev','7','Wave 7, merged on wave/7','A Tutorial button in the menu: a scripted short game against one bot with set dice (roll, walk, buy, rent, build, Chance, jail, trade). Short hints in the world, skippable, replayable.'],
 ['T21','Cheat panel','UI + Core','done',4,'PR #30','Enable Cheats checkbox: give properties, set houses, money, move, jail, force the next roll.'],
-['T22','Tabletop mode (VR)','Gameplay / UI','later','','Later','Switch to a Monopoly set on a table with players seated around it; pawns move by themselves. Also design that room as the immersive environment (Q25), the island kept as an alternative.'],
+['T22','Tabletop mode (VR)','Gameplay / UI','rev','8','Wave 8: room prototype in progress (from main)','Switch to a Monopoly set on a table with players seated around it; pawns move by themselves. Also design that room as the immersive environment (Q25), the island kept as an alternative.'],
 ['T23','Minimap','UI','rev','7','Wave 7, merged on wave/7','On the wrist HUD with a toggle button, hidden by default: tiles, owners, pawns, the target tile. Cheap on the Quest.'],
 ['T24','Visual pass: tiles and environment','Art / UI','done','6','PR #34','The board on a stone terrace on a low-poly island: gradient sky, one warm sun with soft shadows, bevelled tiles. The businessman pawn in your colour, idle, walking and running, sized to your height in VR (1.7 m otherwise) and facing its path from the start. About 61k triangles.'],
-['T25','Quest performance budget','Gameplay','todo','','Wave 6','Measure on Quest (72 Hz, 100 to 200 draw calls, under about 1M triangles), then atlas, instancing, LODs, baked lighting, ASTC.'],
+['T25','Quest performance budget','Gameplay','rev','8','Wave 8: batch audit and safe fixes in progress (from main)','Measure on Quest (72 Hz, 100 to 200 draw calls, under about 1M triangles), then atlas, instancing, LODs, baked lighting, ASTC.'],
 ['T26','Chance and tax tiles','Core','done','6','PR #34','28 tiles: Chance on rows 1 and 3, income tax (10% of cash from $200) and luxury tax ($100). 16-card deck with random city and airport moves, get out of jail free.'],
 ['T27','Rules menu','Gameplay + Menu','done','6','PR #34','Rules menu (Classic preset, saved between games): starting money, jail fine, quiz, income tax threshold, bot-to-bot trading (ends every stalled bots-only game), auctions on the buy sign.'],
 ['T28','Money values review','Core','done','6','PR #34','Every amount is a multiple of $10: one rounding helper, rebalanced rents and prices, board prices generated from the data.'],
@@ -212,8 +212,8 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
-['Playtest','Wave 7 on wave/7: the tutorial (menu, Tutorial button) and the wrist minimap (Show map)','Both merged and wired 28 Dec, 945 tests pass. Your playtest next, then the PR.'],
-['Wave 8','Room interior and view swap (T22, Q25); review of the teammate sound and UX branch (feat/ui-menus: sounds, music, UI animations, haptics); T25 Quest budget',''],
+['Playtest','Wave 7 on wave/7: the tutorial (menu, Tutorial button) and the wrist minimap (Show map)','Both merged and wired 28 Dec. 29 Dec: VR die fix added (a hand throw must tumble 360°, random spin on release, "Throw harder!" hint, D78). 950 tests pass. Your playtest next, then the PR.'],
+['Wave 8','Started 29 Dec from main, in parallel with the wave 7 playtest: cosy board-game room prototype (Q25: giant table, fireplace, wood walls, seated giants) and the T25 batch perf audit. Later: the view swap, review of feat/ui-menus (still WIP)',''],
 ];
 document.getElementById('next').innerHTML=N.map(n=>`<li><b>${esc(n[0])}</b>${esc(n[1])}${n[2]?`<span>${esc(n[2])}</span>`:''}</li>`).join('');
 const Q=[
