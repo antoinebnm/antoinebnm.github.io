@@ -216,7 +216,7 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
-['Playtest','wave/9 tested on the Quest; 4 fixes pushed (1063 tests): recenter while seated, idle loop without the snap, gentler seated hand throws, bots\' dice aimed at the board and a roll that can never stall','Retest OK (animations, recenter, dice, Play setting). All good on the Quest. Last fixes: island to room starts standing, buy sign shows the right result after buying or passing, quiz result card shows again (1073 tests). Wave 9 PR #37 open, ready to merge.'],
+['Playtest','wave/9 tested on the Quest; 4 fixes pushed (1063 tests): recenter while seated, idle loop without the snap, gentler seated hand throws, bots\' dice aimed at the board and a roll that can never stall','Retest OK (animations, recenter, dice, Play setting). All good on the Quest. Last fixes: island to room starts standing, buy sign shows the right result after buying or passing, quiz result card shows again, unaffordable properties go to auction when the rule is on (1075 tests). Wave 9 PR #37 open, ready to merge.'],
 ];
 document.getElementById('next').innerHTML=N.map(n=>`<li><b>${esc(n[0])}</b>${esc(n[1])}${n[2]?`<span>${esc(n[2])}</span>`:''}</li>`).join('');
 const Q=[
