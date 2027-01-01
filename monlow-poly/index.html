@@ -162,7 +162,7 @@ const T=[
 ['T19','Board walls, quiz $100','Scenes','done',4,'PR #30','Invisible walls around the board, dice kept on it. Quiz pays $100 a question; auto end waits for the result.'],
 ['T20','Tutorial','UI + Menu','done','7','PR #35','A Tutorial button in the menu: a scripted short game against one bot with set dice (roll, walk, buy, rent, build, Chance, jail, trade). Short hints in the world, skippable, replayable.'],
 ['T21','Cheat panel','UI + Core','done',4,'PR #30','Enable Cheats checkbox: give properties, set houses, money, move, jail, force the next roll.'],
-['T22','Tabletop mode (VR)','Gameplay / UI','rev','9','Wave 9 on wave/9: room = default environment (island in Settings, figures animated, D83) and the table view (wrist button, grow and sit, dice by hand, D84). Waiting for the playtest','Switch to a Monopoly set on a table with players seated around it; pawns move by themselves. Also design that room as the immersive environment (Q25), the island kept as an alternative.'],
+['T22','Tabletop mode (VR)','Gameplay / UI','done','9','PR #37 (merged 31 Dec)','Switch to a Monopoly set on a table with players seated around it; pawns move by themselves. Also design that room as the immersive environment (Q25), the island kept as an alternative.'],
 ['T23','Minimap','UI','done','7','PR #35','On the wrist HUD with a toggle button, hidden by default: tiles, owners, pawns, the target tile. Cheap on the Quest.'],
 ['T24','Visual pass: tiles and environment','Art / UI','done','6','PR #34','The board on a stone terrace on a low-poly island: gradient sky, one warm sun with soft shadows, bevelled tiles. The businessman pawn in your colour, idle, walking and running, sized to your height in VR (1.7 m otherwise) and facing its path from the start. About 61k triangles.'],
 ['T25','Quest performance budget','Gameplay','done','8','PR #36: worst case 725 → 237 draw calls; Quest 72 fps with houses everywhere, GPU ~50 %','Measure on Quest (72 Hz, 100 to 200 draw calls), keep room for the high-poly monuments.'],
@@ -171,8 +171,11 @@ const T=[
 ['T28','Money values review','Core','done','6','PR #34','Every amount is a multiple of $10: one rounding helper, rebalanced rents and prices, board prices generated from the data.'],
 ['T29','Cheats checkbox in the rules menu','Menu','done','8','PR #36','A Cheats toggle on the rules screen before the game, so the cheat panel works in a build. Off by default, ignored by the tutorial.'],
 ['T30','Save and Continue (no Multiplayer)','Core + Menu','done','8','PR #36','Multiplayer removed. A Continue button loads the saved game (greyed if none). Auto-save when leaving; tutorial saved only once finished and continued; a new game overwrites; a finished game clears it.'],
-['T31','Menu in the room','Menu + Art','rev','9','Wave 9 on wave/9: a hanging deck high over the table, board far below (D86). Waiting for the playtest','The menu scene as a view from above the room: the table and board far below, the platform kept under the player.'],
-['T32','Jail cell on the corner tile','Gameplay + Art','later','—','Idea, backlog','A cage on the jail corner: going to jail teleports you into it, you can\'t walk out; paying, a card or the last turn teleports you out. Cell and Just Visiting split on the tile (inner or outer corner to decide).'],
+['T31','Menu in the room','Menu + Art','done','9','PR #37 (merged 31 Dec)','The menu scene as a view from above the room: the table and board far below, the platform kept under the player.'],
+['T32','Jail cell on the corner tile','Gameplay + Art','todo','10','Wave 10 worker (feat/jail-cell): the cell on the inner corner','A cage on the jail corner: going to jail teleports you into it, you can\'t walk out; paying, a card or the last turn teleports you out. Cell and Just Visiting split on the tile (inner or outer corner to decide).'],
+['T35','Locomotion settings','Settings + XR','todo','10','Wave 10 worker (feat/locomotion-settings)','Comfort rows in Settings for standing VR play: snap or smooth turn, a vignette while moving; applied live.'],
+['T36','Seated: rotate the board','Gameplay','todo','10','Wave 10 worker (feat/seated-board-rotation)','In table view, a flick of the left stick turns the board 90°, so the far side comes to you; it turns back when you stand up.'],
+['Monuments','Monuments at pawn height','Board','rev','10','Wave 10 coordinator: done on chore/wave10-housekeeping','Every monument scaled to the pawns\' height (the player\'s + 10 cm in VR), within a footprint that never reaches the neighbours; wide ones stop at ~1.55 m.']
 ['Quiz','Quiz and fun facts','Content','done','','PR #29','Quiz on Start and the Quiz corner, $100 a right answer; fun fact cards for humans.'],
 ['Globe','Globe city pins','Content','done','6','PR #34','Ported from the teammate branch: pins coloured by owner, a 3 s purchase beam, city photo and flag on the fun fact card. Photo sources to confirm.'],
 ];
@@ -216,7 +219,7 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
-['Playtest','wave/9 tested on the Quest; 4 fixes pushed (1063 tests): recenter while seated, idle loop without the snap, gentler seated hand throws, bots\' dice aimed at the board and a roll that can never stall','Retest OK (animations, recenter, dice, Play setting). All good on the Quest. Last fixes: island to room starts standing, buy sign shows the right result after buying or passing, quiz result card shows again, unaffordable properties go to auction when the rule is on, Sandbox scene deleted (1075 tests). Wave 9 merged (PR #37, 2026-12-31). Next: plan wave 10.'],
+['Wave 10','Started 1 Jan: locomotion settings, rotate the board while seated, the jail cell (workers); monuments at pawn height, seated shadows, dev scenes deleted, STATUS refreshed (coordinator, 1080 tests)','Next: merge the workers into wave/10, then a Quest playtest.'],
 ];
 document.getElementById('next').innerHTML=N.map(n=>`<li><b>${esc(n[0])}</b>${esc(n[1])}${n[2]?`<span>${esc(n[2])}</span>`:''}</li>`).join('');
 const Q=[
