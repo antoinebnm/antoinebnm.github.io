@@ -175,7 +175,7 @@ const T=[
 ['T32','Jail cell on the corner tile','Gameplay + Art','rev','10','Playtested on the Quest, PR #38 open','A cage on the jail corner: going to jail teleports you into it, you can\'t walk out; paying, a card or the last turn teleports you out. Cell and Just Visiting split on the tile (inner or outer corner to decide).'],
 ['T35','Locomotion settings','Settings + XR','rev','10','Playtested on the Quest, PR #38 open','Comfort rows in Settings for standing VR play: snap or smooth turn, a vignette while moving; applied live.'],
 ['T36','Seated: rotate the board','Gameplay','rev','10','Playtested on the Quest, PR #38 open','In table view, a flick of the left stick turns the board 90°, so the far side comes to you; it turns back when you stand up.'],
-['T37','Movement setting: walk or teleport','Settings + XR','todo','10','In progress (worker), added to wave 10','Movement (VR): Teleport instant (default), Teleport slide, or Walk. Free-aim beam with holographic feet; never lands outside the play area, on buildings, or in / out of the jail cell.'],
+['T37','Movement setting: walk or teleport','Settings + XR','rev','10','On wave/10 (1137 tests), to check on the Quest','Movement (VR): Teleport instant (default), Teleport slide, or Walk. Free-aim beam with holographic feet; never lands outside the play area, on buildings, or in / out of the jail cell.'],
 ['Monuments','Monuments at pawn height','Board','rev','10','Playtested on the Quest, PR #38 open','Every monument scaled to the pawns\' height (the player\'s + 10 cm in VR), within a footprint that never reaches the neighbours; wide ones stop at ~1.55 m.']
 ['Quiz','Quiz and fun facts','Content','done','','PR #29','Quiz on Start and the Quiz corner, $100 a right answer; fun fact cards for humans.'],
 ['Globe','Globe city pins','Content','done','6','PR #34','Ported from the teammate branch: pins coloured by owner, a 3 s purchase beam, city photo and flag on the fun fact card. Photo sources to confirm.'],
@@ -220,7 +220,7 @@ const mx=Math.max(...W.map(w=>w[4]));
 document.getElementById('waves').innerHTML=W.map(w=>`<div class="wave"><b>${esc(w[0])}</b><div class="bar" style="width:${Math.max(18,w[4]/mx*100)}%">${w[4]} task${w[4]>1?'s':''} · PR <a href="https://github.com/antoinebnm/Monlow-poly-VR/pull/${w[2].slice(1)}">${esc(w[2])}</a></div><p class="meta">${esc(w[1])}: ${esc(w[3])}</p></div>`).join('');
 
 const N=[
-['Wave 10','Playtested on the Quest, no issues (1124 tests): locomotion settings, rotate the board while seated, the jail cell; monuments at pawn height, seated shadows, dev scenes deleted','Next: the movement setting (T37) joins wave 10, a Quest check, then merge PR #38.'],
+['Wave 10','Playtested on the Quest, no issues (1124 tests): locomotion settings, rotate the board while seated, the jail cell; monuments at pawn height, seated shadows, dev scenes deleted','Next: a Quest check of the movement setting (T37, on wave/10), then merge PR #38.'],
 ];
 document.getElementById('next').innerHTML=N.map(n=>`<li><b>${esc(n[0])}</b>${esc(n[1])}${n[2]?`<span>${esc(n[2])}</span>`:''}</li>`).join('');
 const Q=[
